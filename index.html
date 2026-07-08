@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Official Notice: Weekend Date Rescheduling</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  button { font: inherit; }
+
+  :root {
+    --bg: #43222f;            /* candlelit wine */
+    --bg-glow: #6b3348;
+    --cream: #f6e8e2;         /* main text on dark */
+    --rose: #e98ba4;          /* romantic accent */
+    --rose-deep: #c2264d;     /* deny / stamp */
+    --gold: #d5a86f;          /* rose-gold rules & labels */
+    --muted: #b99aa4;         /* secondary text */
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(255,180,160,.16), transparent 55%),
+      radial-gradient(ellipse at 50% 115%, rgba(30,10,18,.75), transparent 60%);
+    color: var(--cream);
+    font-family: Georgia, 'Times New Roman', serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 18px;
+    overflow-x: hidden;
+  }
+
+  .script-face {
+    font-family: 'Brush Script MT', 'Segoe Script', 'Snell Roundhand', cursive;
+  }
+  .mono {
+    font-family: 'Courier New', Courier, monospace;
+  }
+
+  /* ambient hearts drifting up in the background */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .ambient span {
+    position: absolute;
+    bottom: -6vh;
+    color: rgba(255,170,185,.22);
+    animation: drift linear infinite;
+  }
+  @keyframes drift {
+    from { transform: translateY(0) rotate(-8deg); opacity: 0; }
+    12%  { opacity: 1; }
+    to   { transform: translateY(-115vh) rotate(14deg); opacity: 0; }
+  }
+
+  /* ---------- centered stage ---------- */
+  .stage {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .seal {
+    width: 84px;
+    height: 84px;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 3px 8px rgba(0,0,0,.4));
+  }
+
+  .eyebrow {
+    font-size: 11.5px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: clamp(34px, 7vw, 52px);
+    line-height: 1.1;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-weight: normal;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .divider {
+    width: 150px;
+    height: 1px;
+    margin: 18px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .subtitle {
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: var(--muted);
+    margin-bottom: 30px;
+  }
+
+  .statement {
+    max-width: 520px;
+    font-size: 16.5px;
+    line-height: 1.75;
+  }
+  .statement p { margin: 0 0 16px; }
+  .statement .clause { color: var(--rose); font-weight: bold; }
+  .statement b { color: var(--rose); }
+
+  /* ---------- options ---------- */
+  .options-head {
+    font-size: 11.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 26px 0 16px;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(480px, 100%);
+  }
+  .opt {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14.5px;
+    font-weight: bold;
+    padding: 14px 18px;
+    background: rgba(255,255,255,.04);
+    border: 2px solid var(--rose);
+    border-radius: 3px;
+    color: var(--cream);
+    cursor: pointer;
+    transition: background .12s, transform .12s, box-shadow .12s;
+  }
+  .opt:hover {
+    background: rgba(233,139,164,.18);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  }
+  .opt:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .opt .box { color: var(--rose); }
+
+  .opt-deny {
+    border-color: var(--rose-deep);
+    border-style: dashed;
+    color: #ff9db4;
+  }
+  .opt-deny:hover { background: rgba(194,38,77,.18); }
+  .opt-deny.fugitive {
+    position: fixed;
+    z-index: 50;
+    width: max-content;
+    max-width: 80vw;
+    margin: 0;
+    background: var(--bg);
+    box-shadow: 0 8px 24px rgba(0,0,0,.55);
+  }
+
+  .deny-note {
+    min-height: 22px;
+    margin-top: 14px;
+    font-size: 12.5px;
+    font-style: italic;
+    color: #ff9db4;
+  }
+
+  .signoff {
+    margin-top: 34px;
+    color: var(--muted);
+  }
+  .signoff .script-face {
+    font-size: 28px;
+    color: var(--rose);
+  }
+  .signoff .role {
+    font-size: 10.5px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ---------- verdict ---------- */
+  .verdict {
+    display: none;
+    margin-top: 30px;
+    max-width: 520px;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    background: rgba(0,0,0,.25);
+    padding: 20px 24px;
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+  .verdict.show { display: block; }
+  .verdict .mono {
+    font-size: 11.5px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 10px;
+    letter-spacing: .12em;
+  }
+
+  /* ---------- stamp ---------- */
+  .stamp {
+    position: fixed;
+    top: 44%;
+    left: 50%;
+    z-index: 70;
+    transform: translate(-50%, -50%) rotate(-10deg) scale(2.6);
+    opacity: 0;
+    pointer-events: none;
+    border: 5px solid #ff5f7e;
+    color: #ff5f7e;
+    padding: 12px 26px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: 30px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    text-align: center;
+    border-radius: 8px;
+    background: rgba(30,8,16,.55);
+    text-shadow: 0 0 18px rgba(255,95,126,.4);
+    box-shadow: 0 0 40px rgba(255,95,126,.25), inset 0 0 30px rgba(255,95,126,.12);
+    white-space: nowrap;
+  }
+  .stamp small {
+    display: block;
+    font-size: 12.5px;
+    letter-spacing: .1em;
+    border-top: 2px solid #ff5f7e;
+    margin-top: 8px;
+    padding-top: 6px;
+    white-space: normal;
+  }
+  .stamp.show {
+    animation: slam .45s cubic-bezier(.2, 1.4, .4, 1) forwards;
+  }
+  @keyframes slam {
+    0%   { opacity: 0; transform: translate(-50%, -50%) rotate(-10deg) scale(2.6); }
+    60%  { opacity: 1; transform: translate(-50%, -50%) rotate(-10deg) scale(.95); }
+    100% { opacity: .95; transform: translate(-50%, -50%) rotate(-10deg) scale(1); }
+  }
+
+  /* ---------- celebration hearts ---------- */
+  .heart {
+    position: fixed;
+    z-index: 60;
+    font-size: 22px;
+    pointer-events: none;
+    animation: rise 2.6s ease-in forwards;
+  }
+  @keyframes rise {
+    from { transform: translateY(0) rotate(0deg); opacity: 1; }
+    to   { transform: translateY(-45vh) rotate(30deg); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stamp.show { animation: none; opacity: .95; transform: translate(-50%, -50%) rotate(-10deg) scale(1); }
+    .heart, .ambient { display: none; }
+    .opt:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<main class="stage">
+  <svg class="seal" viewBox="0 0 100 100" role="img" aria-label="Official wax seal of the Department of Romantic Affairs">
+    <circle cx="50" cy="50" r="48" fill="#a83a5c"/>
+    <circle cx="50" cy="50" r="47" fill="none" stroke="#8d2f4c" stroke-width="2"/>
+    <circle cx="50" cy="50" r="40" fill="none" stroke="#f3d9c9" stroke-width="1.6"/>
+    <path d="M50 66 C40 58 33 52 33 44.5 a9 9 0 0 1 17-4 A9 9 0 0 1 67 44.5 c0 7.5 -7 13.5 -17 21.5 Z" fill="#f3d9c9"/>
+    <path id="sealArcTop" d="M15 50 a35 35 0 0 1 70 0" fill="none"/>
+    <text font-size="8" fill="#f3d9c9" letter-spacing="1.4" font-family="Georgia, serif">
+      <textPath href="#sealArcTop" startOffset="50%" text-anchor="middle">DEPT. OF ROMANTIC AFFAIRS</textPath>
+    </text>
+    <path id="sealArcBottom" d="M18 56 a35 35 0 0 0 64 0" fill="none"/>
+    <text font-size="7.5" fill="#f3d9c9" letter-spacing="2" font-family="Georgia, serif">
+      <textPath href="#sealArcBottom" startOffset="50%" text-anchor="middle">EST. FOREVER</textPath>
+    </text>
+  </svg>
+
+  <div class="eyebrow mono">Department of Romantic Affairs · Office of Weekend Scheduling</div>
+
+  <h1>Official Statement</h1>
+  <div class="divider" aria-hidden="true"></div>
+  <div class="subtitle mono">IN RE: THE WEEKEND OF JULY 25–26 · REF NO. US-2026/WKND-01</div>
+
+  <div class="statement">
+    <p>It is hereby officially declared that, due to circumstances the Commissioner
+    deeply regrets, the weekend date currently on the books — officially scheduled
+    for <b>Saturday–Sunday, July 25–26</b> — <span class="clause">cannot proceed as
+    originally scheduled.</span></p>
+
+    <p>Pursuant to Article 1 of the Relationship Code (“thou shalt not simply cancel
+    a date”), the Department does not cancel — it <b>reschedules</b>. The recipient is
+    therefore respectfully requested to select one of the officially sanctioned
+    alternatives below.</p>
+
+    <p>The Department notes, for the record, that the recipient is very pretty,
+    which has no legal bearing on this petition but seemed important to document.</p>
+  </div>
+
+  <div class="options-head mono" id="optionsHead">Recipient response — select one</div>
+  <div class="options" id="options">
+    <button class="opt" data-choice="next">
+      <span class="box">[&nbsp;&nbsp;]</span> OPTION A — NEXT WEEKEND, AUGUST 1–2
+    </button>
+    <button class="opt" data-choice="prev">
+      <span class="box">[&nbsp;&nbsp;]</span> OPTION B — PREVIOUS WEEKEND, JULY 18–19
+    </button>
+    <button class="opt opt-deny" id="denyBtn">
+      [&nbsp;&nbsp;] OPTION C — DENY THE PETITION ENTIRELY
+    </button>
+  </div>
+  <div class="deny-note mono" id="denyNote" aria-live="polite"></div>
+
+  <div class="verdict" id="verdict" aria-live="polite">
+    <span class="mono" id="verdictRef"></span>
+    <div id="verdictText"></div>
+  </div>
+
+  <div class="signoff">
+    <div class="script-face">With love and bureaucracy,</div>
+    <div class="role mono">Acting Commissioner of Date Planning</div>
+  </div>
+</main>
+
+<div class="stamp" id="stamp" aria-hidden="true">
+  Approved
+  <small id="stampDetail"></small>
+</div>
+
+<script>
+  var deny = document.getElementById('denyBtn');
+  var denyNote = document.getElementById('denyNote');
+  var stamp = document.getElementById('stamp');
+  var stampDetail = document.getElementById('stampDetail');
+  var verdict = document.getElementById('verdict');
+  var verdictRef = document.getElementById('verdictRef');
+  var verdictText = document.getElementById('verdictText');
+  var decided = false;
+  var attempts = 0;
+
+  // ambient hearts drifting up in the background
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ambient = document.getElementById('ambient');
+    for (var i = 0; i < 14; i++) {
+      var s = document.createElement('span');
+      s.textContent = '❤';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.fontSize = (10 + Math.random() * 22) + 'px';
+      s.style.animationDuration = (14 + Math.random() * 16) + 's';
+      s.style.animationDelay = (-Math.random() * 20) + 's';
+      ambient.appendChild(s);
+    }
+  })();
+
+  var denyMessages = [
+    'NOTICE: the DENY option is experiencing technical difficulties.',
+    'Denial requests are processed within 6–8 business years.',
+    'ERROR 403: DENIAL FORBIDDEN.',
+    'The Department has relocated this button for your convenience.',
+    'Persistence has been noted in your file. The answer is still no.',
+    'Legal has advised that this petition cannot be denied.',
+    'Seriously. Pick a weekend. There are snacks either way.'
+  ];
+
+  function dodge() {
+    if (decided) return;
+    attempts++;
+    deny.classList.add('fugitive');
+    var rect = deny.getBoundingClientRect();
+    var pad = 10;
+    var maxX = Math.max(pad, window.innerWidth - rect.width - pad);
+    var maxY = Math.max(pad, window.innerHeight - rect.height - pad);
+    deny.style.left = (pad + Math.random() * (maxX - pad)) + 'px';
+    deny.style.top = (pad + Math.random() * (maxY - pad)) + 'px';
+    deny.style.transform = 'rotate(' + (Math.random() * 10 - 5) + 'deg)';
+    denyNote.textContent = denyMessages[Math.min(attempts - 1, denyMessages.length - 1)];
+  }
+
+  // Desktop: flee the cursor. Mobile: flee the finger before the tap lands.
+  deny.addEventListener('mouseenter', dodge);
+  deny.addEventListener('touchstart', function (e) { e.preventDefault(); dodge(); }, { passive: false });
+  deny.addEventListener('focus', dodge);
+  // Last-resort catch (keyboard Enter, superhuman reflexes): still refuse.
+  deny.addEventListener('click', function (e) {
+    e.preventDefault();
+    denyNote.textContent = 'Petition denial rejected. This request cannot be denied. Please select an approved option.';
+    dodge();
+  });
+
+  function hearts() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (var i = 0; i < 18; i++) {
+      var h = document.createElement('span');
+      h.className = 'heart';
+      h.textContent = '❤';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.top = 60 + Math.random() * 40 + 'vh';
+      h.style.animationDelay = (Math.random() * 0.9) + 's';
+      h.style.fontSize = (14 + Math.random() * 18) + 'px';
+      h.style.color = Math.random() < 0.5 ? '#ff5f7e' : '#d5a86f';
+      document.body.appendChild(h);
+    }
+  }
+
+  document.getElementById('options').addEventListener('click', function (e) {
+    var btn = e.target.closest('.opt[data-choice]');
+    if (!btn || decided) return;
+    decided = true;
+
+    btn.querySelector('.box').innerHTML = '[<b>X</b>]';
+    document.querySelectorAll('.opt').forEach(function (o) {
+      o.disabled = true;
+      o.style.cursor = 'default';
+    });
+    deny.style.opacity = '0.3';
+    denyNote.textContent = '';
+
+    var next = btn.dataset.choice === 'next';
+    stampDetail.textContent = next ? 'RESCHEDULED: AUGUST 1–2' : 'RESCHEDULED: JULY 18–19';
+    stamp.classList.add('show');
+
+    verdictRef.textContent = 'RULING NO. US-2026/WKND-01 — FINAL AND BINDING';
+    verdictText.innerHTML = next
+      ? 'The petition is <b>APPROVED</b>. The weekend date is hereby moved from July 25–26 to <b>Saturday–Sunday, August 1–2</b>. Attendance is mandatory. Dress code: adorable, as usual. The Commissioner promises to make it worth the wait. ❤'
+      : 'The petition is <b>APPROVED</b>. The weekend date is hereby moved from July 25–26 to <b>Saturday–Sunday, July 18–19</b>. Attendance is mandatory. Dress code: adorable, as usual. The Commissioner will see you even sooner. ❤';
+    verdict.classList.add('show');
+    verdict.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    hearts();
+  });
+</script>
+</body>
+</html>
